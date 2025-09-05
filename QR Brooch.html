@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الطبي</title>
+    <style>
+        :root {
+            --pastel-blue: #a7c7e7;
+            --pastel-pink: #f8c8dc;
+            --light-blue: #d4e6f1;
+            --light-pink: #fae1dd;
+            --white: #ffffff;
+            --text-dark: #333333;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, var(--pastel-blue), var(--pastel-pink));
+            min-height: 100vh;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .language-selector {
+            margin-bottom: 20px;
+        }
+        
+        .language-selector button {
+            background-color: var(--white);
+            border: 1px solid var(--pastel-blue);
+            padding: 5px 10px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .language-selector button:hover {
+            background-color: var(--pastel-blue);
+            color: white;
+        }
+        
+        .main-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .main-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--white);
+            color: var(--text-dark);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+        
+        .main-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-new {
+            background: linear-gradient(135deg, var(--pastel-blue), var(--light-blue));
+        }
+        
+        .btn-update {
+            background: linear-gradient(135deg, var(--light-pink), var(--pastel-pink));
+        }
+        
+        .btn-emergency {
+            background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-pink));
+        }
+        
+        .form-container, .profile-container, .emergency-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            margin-bottom: 8px;
+        }
+        
+        .checkbox-item label {
+            display: inline;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-cancel {
+            background-color: #e0e0e0;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-pink));
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .profile-info div {
+            margin-bottom: 15px;
+        }
+        
+        .profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .emergency-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .emergency-edit, .emergency-advice {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .advice-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--light-blue);
+        }
+        
+        .advice-item h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+        }
+        
+        /* RTL and LTR styles */
+        [dir="rtl"] {
+            text-align: right;
+        }
+        
+        [dir="ltr"] {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="welcome-text">مرحبًا بك في موقعنا الطبي</h1>
+            
+            <div class="language-selector">
+                <button onclick="changeLanguage('ar')">العربية</button>
+                <button onclick="changeLanguage('en')">English</button>
+                <button onclick="changeLanguage('fr')">Français</button>
+                <button onclick="changeLanguage('es')">Español</button>
+            </div>
+            
+            <div class="main-buttons">
+                <button class="main-btn btn-new" onclick="showSection('new-user-form')" id="new-user-btn">مستخدم جديد</button>
+                <button class="main-btn btn-update" onclick="showSection('update-user-form')" id="update-btn">تحديث بيانات المستخدم</button>
+                <button class="main-btn btn-emergency" onclick="showSection('emergency-info')" id="emergency-btn">حالات الطوارئ</button>
+            </div>
+        </header>
+        
+        <!-- New User Form -->
+        <div id="new-user-form" class="form-container">
+            <h2 id="new-user-title">تسجيل مستخدم جديد</h2>
+            <form id="user-form" onsubmit="saveUser(event)">
+                <div class="form-group">
+                    <label for="name" id="name-label">الاسم الكامل:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age" id="age-label">العمر:</label>
+                    <input type="number" id="age" name="age">
+                </div>
+                
+                <div class="form-group">
+                    <label for="emergency-contact" id="emergency-label">رقم الطوارئ:</label>
+                    <input type="text" id="emergency-contact" name="emergency-contact" required>
+                </div>
+                
+                <div class="form-group">
+                    <label id="allergies-label">الحساسيات:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="nuts" name="nuts">
+                            <label for="nuts" id="nuts-label">حساسية من المكسرات</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="banana" name="banana">
+                            <label for="banana" id="banana-label">حساسية من الموز</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fava" name="fava">
+                            <label for="fava" id="fava-label">حساسية من الفول</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label id="chronic-label">الأمراض المزمنة:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="diabetes" name="diabetes">
+                            <label for="diabetes" id="diabetes-label">السكري</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hypertension" name="hypertension">
+                            <label for="hypertension" id="hypertension-label">ضغط الدم</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="heart" name="heart">
+                            <label for="heart" id="heart-label">أمراض القلب</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="epilepsy" name="epilepsy">
+                            <label for="epilepsy" id="epilepsy-label">الصرع</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="kidney" name="kidney">
+                            <label for="kidney" id="kidney-label">أمراض الكلى</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="thyroid" name="thyroid">
+                            <label for="thyroid" id="thyroid-label">الغدة الدرقية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ganser" name="ganser">
+                            <label for="ganser" id="ganser-label">متلازمة جانسر</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="medications" id="medications-label">الأدوية التي تتناولها:</label>
+                    <textarea id="medications" name="medications"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" id="password-label">كلمة السر:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="showSection('none')" id="cancel-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-submit" id="submit-btn">إتمام</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Profile/Update Section -->
+        <div id="update-user-form" class="profile-container">
+            <h2 id="profile-title">ملف المستخدم</h2>
+            <div id="no-user-message" style="text-align: center; display: none;">
+                <p id="no-user-text">لا يوجد ملف مسجل. الرجاء إنشاء ملف جديد.</p>
+                <button class="btn btn-submit" onclick="showSection('new-user-form')" id="create-profile-btn">إنشاء ملف جديد</button>
+            </div>
+            
+            <div id="user-profile" style="display: none;">
+                <div class="profile-info">
+                    <div>
+                        <strong id="name-display-label">الاسم:</strong> <span id="display-name"></span>
+                    </div>
+                    <div>
+                        <strong id="age-display-label">العمر:</strong> <span id="display-age"></span>
+                    </div>
+                    <div>
+                        <strong id="emergency-display-label">رقم الطوارئ:</strong> <span id="display-emergency"></span>
+                    </div>
+                    <div>
+                        <strong id="medications-display-label">الأدوية:</strong> <span id="display-medications"></span>
+                    </div>
+                    <div>
+                        <strong id="allergies-display-label">الحساسيات:</strong> <span id="display-allergies"></span>
+                    </div>
+                    <div>
+                        <strong id="chronic-display-label">الأمراض المزمنة:</strong> <span id="display-chronic"></span>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button class="btn btn-submit" onclick="showSection('edit-user-form')" id="edit-btn">تحديث البيانات</button>
+                    <button class="btn btn-delete" onclick="deleteUser()" id="delete-btn">حذف الملف</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Edit User Form (hidden by default) -->
+        <div id="edit-user-form" class="form-container" style="display: none;">
+            <h2 id="edit-title">تحديث بيانات المستخدم</h2>
+            <form id="edit-form" onsubmit="updateUser(event)">
+                <!-- Same fields as new user form -->
+                <div class="form-group">
+                    <label for="edit-name" id="edit-name-label">الاسم الكامل:</label>
+                    <input type="text" id="edit-name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-age" id="edit-age-label">العمر:</label>
+                    <input type="number" id="edit-age" name="age">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-emergency-contact" id="edit-emergency-label">رقم الطوارئ:</label>
+                    <input type="text" id="edit-emergency-contact" name="emergency-contact" required>
+                </div>
+                
+                <div class="form-group">
+                    <label id="edit-allergies-label">الحساسيات:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-nuts" name="nuts">
+                            <label for="edit-nuts" id="edit-nuts-label">حساسية من المكسرات</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-banana" name="banana">
+                            <label for="edit-banana" id="edit-banana-label">حساسية من الموز</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-fava" name="fava">
+                            <label for="edit-fava" id="edit-fava-label">حساسية من الفول</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label id="edit-chronic-label">الأمراض المزمنة:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-diabetes" name="diabetes">
+                            <label for="edit-diabetes" id="edit-diabetes-label">السكري</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-hypertension" name="hypertension">
+                            <label for="edit-hypertension" id="edit-hypertension-label">ضغط الدم</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-heart" name="heart">
+                            <label for="edit-heart" id="edit-heart-label">أمراض القلب</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-epilepsy" name="epilepsy">
+                            <label for="edit-epilepsy" id="edit-epilepsy-label">الصرع</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-kidney" name="kidney">
+                            <label for="edit-kidney" id="edit-kidney-label">أمراض الكلى</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-thyroid" name="thyroid">
+                            <label for="edit-thyroid" id="edit-thyroid-label">الغدة الدرقية</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edit-ganser" name="ganser">
+                            <label for="edit-ganser" id="edit-ganser-label">متلازمة جانسر</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-medications" id="edit-medications-label">الأدوية التي تتناولها:</label>
+                    <textarea id="edit-medications" name="medications"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-password" id="edit-password-label">كلمة السر:</label>
+                    <input type="password" id="edit-password" name="password" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" onclick="showSection('update-user-form')" id="edit-cancel-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-submit" id="edit-submit-btn">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Emergency Info Section -->
+        <div id="emergency-info" class="emergency-container">
+            <h2 id="emergency-title">معلومات الطوارئ</h2>
+            
+            <div id="no-emergency-message" style="text-align: center; display: none;">
+                <p id="no-emergency-text">لا يوجد ملف طوارئ مسجل. الرجاء إنشاء ملف مستخدم أولاً.</p>
+                <button class="btn btn-submit" onclick="showSection('new-user-form')" id="create-emergency-btn">إنشاء ملف جديد</button>
+            </div>
+            
+            <div id="emergency-content" class="emergency-content" style="display: none;">
+                <div class="emergency-edit">
+                    <h3 id="quick-edit-title">تعديل سريع لمعلومات الطوارئ</h3>
+                    
+                    <div class="form-group">
+                        <label for="emergency-name" id="emergency-name-label">الاسم:</label>
+                        <input type="text" id="emergency-name" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency-contact-edit" id="emergency-contact-edit-label">رقم الطوارئ:</label>
+                        <input type="text" id="emergency-contact-edit">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label id="emergency-allergies-label">الحساسيات:</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-nuts">
+                                <label for="emergency-nuts" id="emergency-nuts-label">حساسية من المكسرات</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-banana">
+                                <label for="emergency-banana" id="emergency-banana-label">حساسية من الموز</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-fava">
+                                <label for="emergency-fava" id="emergency-fava-label">حساسية من الفول</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label id="emergency-chronic-label">الأمراض المزمنة:</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-diabetes">
+                                <label for="emergency-diabetes" id="emergency-diabetes-label">السكري</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-hypertension">
+                                <label for="emergency-hypertension" id="emergency-hypertension-label">ضغط الدم</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-heart">
+                                <label for="emergency-heart" id="emergency-heart-label">أمراض القلب</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-epilepsy">
+                                <label for="emergency-epilepsy" id="emergency-epilepsy-label">الصرع</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-kidney">
+                                <label for="emergency-kidney" id="emergency-kidney-label">أمراض الكلى</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-thyroid">
+                                <label for="emergency-thyroid" id="emergency-thyroid-label">الغدة الدرقية</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emergency-ganser">
+                                <label for="emergency-ganser" id="emergency-ganser-label">متلازمة جانسر</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-submit" onclick="saveEmergencyChanges()" id="save-emergency-btn">حفظ التغييرات</button>
+                        <button class="btn btn-cancel" onclick="showSection('edit-user-form')" id="full-edit-btn">تعديل كامل</button>
+                    </div>
+                </div>
+                
+                <div class="emergency-advice">
+                    <h3 id="advice-title">إرشادات الطوارئ</h3>
+                    
+                    <div id="emergency-contact-display">
+                        <strong id="emergency-contact-display-label">رقم الطوارئ:</strong> <span id="display-emergency-contact"></span>
+                    </div>
+                    
+                    <div id="no-advice-message" class="advice-item">
+                        <p id="no-advice-text">لا توجد حساسية أو أمراض مزمنة مسجلة — اتصل بالإسعاف عند حدوث فقدان وعي فجائي.</p>
+                    </div>
+                    
+                    <div id="advice-items">
+                        <!-- Advice items will be added here dynamically -->
+                    </div>
+                    
+                    <div class="text-note">
+                        <p id="advice-note">ملاحظة: هذه إرشادات فورية فقط. اطلب رعاية طبية متخصصة في الحالات الطارئة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p id="footer-text">الموقع الطبي - بياناتك مخزنة محلياً في متصفحك</p>
+        </footer>
+    </div>
+
+    <script>
+        // Translations for different languages
+        const translations = {
+            ar: {
+                welcome: "مرحبًا بك في موقعنا الطبي",
+                newUser: "مستخدم جديد",
+                update: "تحديث بيانات المستخدم",
+                emergency: "حالات الطوارئ",
+                name: "الاسم الكامل",
+                age: "العمر",
+                emergencyContact: "رقم الطوارئ",
+                allergies: "الحساسيات",
+                nuts: "حساسية من المكسرات",
+                banana: "حساسية من الموز",
+                fava: "حساسية من الفول",
+                chronic: "الأمراض المزمنة",
+                diabetes: "السكري",
+                hypertension: "ضغط الدم",
+                heart: "أمراض القلب",
+                epilepsy: "الصرع",
+                kidney: "أمراض الكلى",
+                thyroid: "الغدة الدرقية",
+                ganser: "متلازمة جانسر",
+                medications: "الأدوية التي تتناولها",
+                password: "كلمة السر",
+                cancel: "إلغاء",
+                submit: "إتمام",
+                profile: "ملف المستخدم",
+                noUser: "لا يوجد ملف مسجل. الرجاء إنشاء ملف جديد.",
+                createProfile: "إنشاء ملف جديد",
+                edit: "تحديث البيانات",
+                delete: "حذف الملف",
+                editTitle: "تحديث بيانات المستخدم",
+                emergencyTitle: "معلومات الطوارئ",
+                quickEdit: "تعديل سريع لمعلومات الطوارئ",
+                advice: "إرشادات الطوارئ",
+                noAdvice: "لا توجد حساسية أو أمراض مزمنة مسجلة — اتصل بالإسعاف عند حدوث فقدان وعي فجائي.",
+                note: "ملاحظة: هذه إرشادات فورية فقط. اطلب رعاية طبية متخصصة في الحالات الطارئة.",
+                saveChanges: "حفظ التغييرات",
+                fullEdit: "تعديل كامل",
+                footer: "الموقع الطبي - بياناتك مخزنة محلياً في متصفحك",
+                noEmergency: "لا يوجد ملف طوارئ مسجل. الرجاء إنشاء ملف مستخدم أولاً."
+            },
+            en: {
+                welcome: "Welcome to our Medical Portal",
+                newUser: "New User",
+                update: "Update User Data",
+                emergency: "Emergency Cases",
+                name: "Full Name",
+                age: "Age",
+                emergencyContact: "Emergency Contact",
+                allergies: "Allergies",
+                nuts: "Nut Allergy",
+                banana: "Banana Allergy",
+                fava: "Fava Beans Allergy",
+                chronic: "Chronic Diseases",
+                diabetes: "Diabetes",
+                hypertension: "Hypertension",
+                heart: "Heart Disease",
+                epilepsy: "Epilepsy",
+                kidney: "Kidney Disease",
+                thyroid: "Thyroid Disease",
+                ganser: "Ganser Syndrome",
+                medications: "Medications Taken",
+                password: "Password",
+                cancel: "Cancel",
+                submit: "Submit",
+                profile: "User Profile",
+                noUser: "No profile registered. Please create a new one.",
+                createProfile: "Create New Profile",
+                edit: "Update Data",
+                delete: "Delete Profile",
+                editTitle: "Update User Data",
+                emergencyTitle: "Emergency Information",
+                quickEdit: "Quick Emergency Edit",
+                advice: "Emergency Advice",
+                noAdvice: "No allergies or chronic diseases registered — Call emergency services for sudden loss of consciousness.",
+                note: "Note: These are immediate guidelines only. Seek specialized medical care in emergencies.",
+                saveChanges: "Save Changes",
+                fullEdit: "Full Edit",
+                footer: "Medical Portal - Your data is stored locally in your browser",
+                noEmergency: "No emergency profile registered. Please create a user profile first."
+            },
+            fr: {
+                welcome: "Bienvenue sur notre portail médical",
+                newUser: "Nouvel utilisateur",
+                update: "Mettre à jour les données",
+                emergency: "Cas d'urgence",
+                name: "Nom complet",
+                age: "Âge",
+                emergencyContact: "Contact d'urgence",
+                allergies: "Allergies",
+                nuts: "Allergie aux noix",
+                banana: "Allergie à la banane",
+                fava: "Allergie aux fèves",
+                chronic: "Maladies chroniques",
+                diabetes: "Diabète",
+                hypertension: "Hypertension",
+                heart: "Maladie cardiaque",
+                epilepsy: "Épilepsie",
+                kidney: "Maladie rénale",
+                thyroid: "Maladie thyroïdienne",
+                ganser: "Syndrome de Ganser",
+                medications: "Médicaments pris",
+                password: "Mot de passe",
+                cancel: "Annuler",
+                submit: "Soumettre",
+                profile: "Profil utilisateur",
+                noUser: "Aucun profil enregistré. Veuillez en créer un nouveau.",
+                createProfile: "Créer un nouveau profil",
+                edit: "Mettre à jour",
+                delete: "Supprimer le profil",
+                editTitle: "Mettre à jour les données",
+                emergencyTitle: "Informations d'urgence",
+                quickEdit: "Modification rapide",
+                advice: "Conseils d'urgence",
+                noAdvice: "Aucune allergie ou maladie chronique enregistrée — Appelez les urgences en cas de perte de conscience soudaine.",
+                note: "Remarque : Ce ne sont que des directives immédiates. Consultez un médecin spécialisé en cas d'urgence.",
+                saveChanges: "Enregistrer les modifications",
+                fullEdit: "Modification complète",
+                footer: "Portail médical - Vos données sont stockées localement dans votre navigateur",
+                noEmergency: "Aucun profil d'urgence enregistré. Veuillez d'abord créer un profil utilisateur."
+            },
+            es: {
+                welcome: "Bienvenido a nuestro portal médico",
+                newUser: "Nuevo usuario",
+                update: "Actualizar datos",
+                emergency: "Casos de emergencia",
+                name: "Nombre completo",
+                age: "Edad",
+                emergencyContact: "Contacto de emergencia",
+                allergies: "Alergias",
+                nuts: "Alergia a los frutos secos",
+                banana: "Alergia al plátano",
+                fava: "Alergia a las habas",
+                chronic: "Enfermedades crónicas",
+                diabetes: "Diabetes",
+                hypertension: "Hipertensión",
+                heart: "Enfermedad cardíaca",
+                epilepsy: "Epilepsia",
+                kidney: "Enfermedad renal",
+                thyroid: "Enfermedad tiroidea",
+                ganser: "Síndrome de Ganser",
+                medications: "Medicamentos tomados",
+                password: "Contraseña",
+                cancel: "Cancelar",
+                submit: "Enviar",
+                profile: "Perfil de usuario",
+                noUser: "No hay perfil registrado. Por favor, cree uno nuevo.",
+                createProfile: "Crear nuevo perfil",
+                edit: "Actualizar datos",
+                delete: "Eliminar perfil",
+                editTitle: "Actualizar datos de usuario",
+                emergencyTitle: "Información de emergencia",
+                quickEdit: "Edición rápida de emergencia",
+                advice: "Consejos de emergencia",
+                noAdvice: "No hay alergias o enfermedades crónicas registradas — Llame a los servicios de emergencia en caso de pérdida repentina de conciencia.",
+                note: "Nota: Estas son solo pautas inmediatas. Busque atención médica especializada en emergencias.",
+                saveChanges: "Guardar cambios",
+                fullEdit: "Edición completa",
+                footer: "Portal médico - Sus datos se almacenan localmente en su navegador",
+                noEmergency: "No hay perfil de emergencia registrado. Por favor, cree un perfil de usuario primero."
+            }
+        };
+
+        // Current language
+        let currentLanguage = 'ar';
+        
+        // Change language function
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update all text elements
+            const trans = translations[lang];
+            
+            document.getElementById('welcome-text').textContent = trans.welcome;
+            document.getElementById('new-user-btn').textContent = trans.newUser;
+            document.getElementById('update-btn').textContent = trans.update;
+            document.getElementById('emergency-btn').textContent = trans.emergency;
+            
+            // New user form
+            document.getElementById('new-user-title').textContent = trans.newUser;
+            document.getElementById('name-label').textContent = trans.name;
+            document.getElementById('age-label').textContent = trans.age;
+            document.getElementById('emergency-label').textContent = trans.emergencyContact;
+            document.getElementById('allergies-label').textContent = trans.allergies;
+            document.getElementById('nuts-label').textContent = trans.nuts;
+            document.getElementById('banana-label').textContent = trans.banana;
+            document.getElementById('fava-label').textContent = trans.fava;
+            document.getElementById('chronic-label').textContent = trans.chronic;
+            document.getElementById('diabetes-label').textContent = trans.diabetes;
+            document.getElementById('hypertension-label').textContent = trans.hypertension;
+            document.getElementById('heart-label').textContent = trans.heart;
+            document.getElementById('epilepsy-label').textContent = trans.epilepsy;
+            document.getElementById('kidney-label').textContent = trans.kidney;
+            document.getElementById('thyroid-label').textContent = trans.thyroid;
+            document.getElementById('ganser-label').textContent = trans.ganser;
+            document.getElementById('medications-label').textContent = trans.medications;
+            document.getElementById('password-label').textContent = trans.password;
+            document.getElementById('cancel-btn').textContent = trans.cancel;
+            document.getElementById('submit-btn').textContent = trans.submit;
+            
+            // Profile section
+            document.getElementById('profile-title').textContent = trans.profile;
+            document.getElementById('no-user-text').textContent = trans.noUser;
+            document.getElementById('create-profile-btn').textContent = trans.createProfile;
+            document.getElementById('name-display-label').textContent = trans.name;
+            document.getElementById('age-display-label').textContent = trans.age;
+            document.getElementById('emergency-display-label').textContent = trans.emergencyContact;
+            document.getElementById('medications-display-label').textContent = trans.medications;
+            document.getElementById('allergies-display-label').textContent = trans.allergies;
+            document.getElementById('chronic-display-label').textContent = trans.chronic;
+            document.getElementById('edit-btn').textContent = trans.edit;
+            document.getElementById('delete-btn').textContent = trans.delete;
+            
+            // Edit form
+            document.getElementById('edit-title').textContent = trans.editTitle;
+            document.getElementById('edit-name-label').textContent = trans.name;
+            document.getElementById('edit-age-label').textContent = trans.age;
+            document.getElementById('edit-emergency-label').textContent = trans.emergencyContact;
+            document.getElementById('edit-allergies-label').textContent = trans.allergies;
+            document.getElementById('edit-nuts-label').textContent = trans.nuts;
+            document.getElementById('edit-banana-label').textContent = trans.banana;
+            document.getElementById('edit-fava-label').textContent = trans.fava;
+            document.getElementById('edit-chronic-label').textContent = trans.chronic;
+            document.getElementById('edit-diabetes-label').textContent = trans.diabetes;
+            document.getElementById('edit-hypertension-label').textContent = trans.hypertension;
+            document.getElementById('edit-heart-label').textContent = trans.heart;
+            document.getElementById('edit-epilepsy-label').textContent = trans.epilepsy;
+            document.getElementById('edit-kidney-label').textContent = trans.kidney;
+            document.getElementById('edit-thyroid-label').textContent = trans.thyroid;
+            document.getElementById('edit-ganser-label').textContent = trans.ganser;
+            document.getElementById('edit-medications-label').textContent = trans.medications;
+            document.getElementById('edit-password-label').textContent = trans.password;
+            document.getElementById('edit-cancel-btn').textContent = trans.cancel;
+            document.getElementById('edit-submit-btn').textContent = trans.submit;
+            
+            // Emergency section
+            document.getElementById('emergency-title').textContent = trans.emergencyTitle;
+            document.getElementById('no-emergency-text').textContent = trans.noEmergency;
+            document.getElementById('create-emergency-btn').textContent = trans.createProfile;
+            document.getElementById('quick-edit-title').textContent = trans.quickEdit;
+            document.getElementById('emergency-name-label').textContent = trans.name;
+            document.getElementById('emergency-contact-edit-label').textContent = trans.emergencyContact;
+            document.getElementById('emergency-allergies-label').textContent = trans.allergies;
+            document.getElementById('emergency-nuts-label').textContent = trans.nuts;
+            document.getElementById('emergency-banana-label').textContent = trans.banana;
+            document.getElementById('emergency-fava-label').textContent = trans.fava;
+            document.getElementById('emergency-chronic-label').textContent = trans.chronic;
+            document.getElementById('emergency-diabetes-label').textContent = trans.diabetes;
+            document.getElementById('emergency-hypertension-label').textContent = trans.hypertension;
+            document.getElementById('emergency-heart-label').textContent = trans.heart;
+            document.getElementById('emergency-epilepsy-label').textContent = trans.epilepsy;
+            document.getElementById('emergency-kidney-label').textContent = trans.kidney;
+            document.getElementById('emergency-thyroid-label').textContent = trans.thyroid;
+            document.getElementById('emergency-ganser-label').textContent = trans.ganser;
+            document.getElementById('save-emergency-btn').textContent = trans.saveChanges;
+            document.getElementById('full-edit-btn').textContent = trans.fullEdit;
+            document.getElementById('advice-title').textContent = trans.advice;
+            document.getElementById('emergency-contact-display-label').textContent = trans.emergencyContact;
+            document.getElementById('no-advice-text').textContent = trans.noAdvice;
+            document.getElementById('advice-note').textContent = trans.note;
+            
+            // Footer
+            document.getElementById('footer-text').textContent = trans.footer;
+        }
+
+        // Show/hide sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.form-container, .profile-container, .emergency-container').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Show the selected section
+            if (sectionId !== 'none') {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.style.display = 'block';
+                    
+                    // If showing profile or emergency section, load user data
+                    if (sectionId === 'update-user-form') {
+                        loadUserProfile();
+                    } else if (sectionId === 'emergency-info') {
+                        loadEmergencyInfo();
+                    }
+                }
+            }
+        }
+
+        // Save user data
+        function saveUser(event) {
+            event.preventDefault();
+            
+            const user = {
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                emergencyContact: document.getElementById('emergency-contact').value,
+                allergies: {
+                    nuts: document.getElementById('nuts').checked,
+                    banana: document.getElementById('banana').checked,
+                    fava: document.getElementById('fava').checked
+                },
+                chronic: {
+                    diabetes: document.getElementById('diabetes').checked,
+                    hypertension: document.getElementById('hypertension').checked,
+                    heart: document.getElementById('heart').checked,
+                    epilepsy: document.getElementById('epilepsy').checked,
+                    kidney: document.getElementById('kidney').checked,
+                    thyroid: document.getElementById('thyroid').checked,
+                    ganser: document.getElementById('ganser').checked
+                },
+                medications: document.getElementById('medications').value,
+                password: document.getElementById('password').value
+            };
+            
+            localStorage.setItem('medical_user', JSON.stringify(user));
+            showSection('update-user-form');
+        }
+
+        // Load user profile
+        function loadUserProfile() {
+            const userData = localStorage.getItem('medical_user');
+            
+            if (userData) {
+                const user = JSON.parse(userData);
+                
+                // Show user profile
+                document.getElementById('no-user-message').style.display = 'none';
+                document.getElementById('user-profile').style.display = 'block';
+                
+                // Fill profile data
+                document.getElementById('display-name').textContent = user.name;
+                document.getElementById('display-age').textContent = user.age || 'N/A';
+                document.getElementById('display-emergency').textContent = user.emergencyContact;
+                document.getElementById('display-medications').textContent = user.medications || 'None';
+                
+                // Format allergies
+                const allergies = [];
+                if (user.allergies.nuts) allergies.push(translations[currentLanguage].nuts);
+                if (user.allergies.banana) allergies.push(translations[currentLanguage].banana);
+                if (user.allergies.fava) allergies.push(translations[currentLanguage].fava);
+                document.getElementById('display-allergies').textContent = allergies.length ? allergies.join(', ') : 'None';
+                
+                // Format chronic diseases
+                const chronic = [];
+                if (user.chronic.diabetes) chronic.push(translations[currentLanguage].diabetes);
+                if (user.chronic.hypertension) chronic.push(translations[currentLanguage].hypertension);
+                if (user.chronic.heart) chronic.push(translations[currentLanguage].heart);
+                if (user.chronic.epilepsy) chronic.push(translations[currentLanguage].epilepsy);
+                if (user.chronic.kidney) chronic.push(translations[currentLanguage].kidney);
+                if (user.chronic.thyroid) chronic.push(translations[currentLanguage].thyroid);
+                if (user.chronic.ganser) chronic.push(translations[currentLanguage].ganser);
+                document.getElementById('display-chronic').textContent = chronic.length ? chronic.join(', ') : 'None';
+                
+                // Fill edit form
+                document.getElementById('edit-name').value = user.name;
+                document.getElementById('edit-age').value = user.age || '';
+                document.getElementById('edit-emergency-contact').value = user.emergencyContact;
+                document.getElementById('edit-nuts').checked = user.allergies.nuts;
+                document.getElementById('edit-banana').checked = user.allergies.banana;
+                document.getElementById('edit-fava').checked = user.allergies.fava;
+                document.getElementById('edit-diabetes').checked = user.chronic.diabetes;
+                document.getElementById('edit-hypertension').checked = user.chronic.hypertension;
+                document.getElementById('edit-heart').checked = user.chronic.heart;
+                document.getElementById('edit-epilepsy').checked = user.chronic.epilepsy;
+                document.getElementById('edit-kidney').checked = user.chronic.kidney;
+                document.getElementById('edit-thyroid').checked = user.chronic.thyroid;
+                document.getElementById('edit-ganser').checked = user.chronic.ganser;
+                document.getElementById('edit-medications').value = user.medications || '';
+                document.getElementById('edit-password').value = user.password;
+            } else {
+                // No user data
+                document.getElementById('no-user-message').style.display = 'block';
+                document.getElementById('user-profile').style.display = 'none';
+            }
+        }
+
+        // Update user data
+        function updateUser(event) {
+            event.preventDefault();
+            
+            const user = {
+                name: document.getElementById('edit-name').value,
+                age: document.getElementById('edit-age').value,
+                emergencyContact: document.getElementById('edit-emergency-contact').value,
+                allergies: {
+                    nuts: document.getElementById('edit-nuts').checked,
+                    banana: document.getElementById('edit-banana').checked,
+                    fava: document.getElementById('edit-fava').checked
+                },
+                chronic: {
+                    diabetes: document.getElementById('edit-diabetes').checked,
+                    hypertension: document.getElementById('edit-hypertension').checked,
+                    heart: document.getElementById('edit-heart').checked,
+                    epilepsy: document.getElementById('edit-epilepsy').checked,
+                    kidney: document.getElementById('edit-kidney').checked,
+                    thyroid: document.getElementById('edit-thyroid').checked,
+                    ganser: document.getElementById('edit-ganser').checked
+                },
+                medications: document.getElementById('edit-medications').value,
+                password: document.getElementById('edit-password').value
+            };
+            
+            localStorage.setItem('medical_user', JSON.stringify(user));
+            showSection('update-user-form');
+        }
+
+        // Delete user
+        function deleteUser() {
+            if (confirm(translations[currentLanguage].delete + '?')) {
+                localStorage.removeItem('medical_user');
+                showSection('update-user-form');
+            }
+        }
+
+        // Load emergency info
+        function loadEmergencyInfo() {
+            const userData = localStorage.getItem('medical_user');
+            
+            if (userData) {
+                const user = JSON.parse(userData);
+                
+                // Show emergency content
+                document.getElementById('no-emergency-message').style.display = 'none';
+                document.getElementById('emergency-content').style.display = 'grid';
+                
+                // Fill emergency edit form
+                document.getElementById('emergency-name').value = user.name;
+                document.getElementById('emergency-contact-edit').value = user.emergencyContact;
+                document.getElementById('emergency-nuts').checked = user.allergies.nuts;
+                document.getElementById('emergency-banana').checked = user.allergies.banana;
+                document.getElementById('emergency-fava').checked = user.allergies.fava;
+                document.getElementById('emergency-diabetes').checked = user.chronic.diabetes;
+                document.getElementById('emergency-hypertension').checked = user.chronic.hypertension;
+                document.getElementById('emergency-heart').checked = user.chronic.heart;
+                document.getElementById('emergency-epilepsy').checked = user.chronic.epilepsy;
+                document.getElementById('emergency-kidney').checked = user.chronic.kidney;
+                document.getElementById('emergency-thyroid').checked = user.chronic.thyroid;
+                document.getElementById('emergency-ganser').checked = user.chronic.ganser;
+                
+                // Display emergency contact
+                document.getElementById('display-emergency-contact').textContent = user.emergencyContact;
+                
+                // Generate emergency advice
+                const adviceContainer = document.getElementById('advice-items');
+                adviceContainer.innerHTML = '';
+                
+                const trans = translations[currentLanguage];
+                
+                if (user.allergies.nuts) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.nuts}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'إذا اشتبه في حدوث صدمة تأقية: حقن إبينفرين عضلي، اتصل بخدمات الطوارئ.' : 
+                            'If anaphylaxis suspected: IM epinephrine, call emergency services.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.allergies.banana) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.banana}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'عالج حسب رد الفعل. بالنسبة لصدمة الحساسية اتبع بروتوكول الإبينفرين.' : 
+                            'Treat per reaction. For anaphylaxis follow epinephrine protocol.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.allergies.fava) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.fava}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'عالج الحالات الشديدة كصدمة الحساسية؛ لاحظ اعتبارات الفوال.' : 
+                            'Severe cases treat as anaphylaxis; note favism considerations.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.diabetes) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.diabetes}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'تحقق من مستوى السكر في الدم؛ إذا كان منخفضًا والمريض واعيًا أعطِ سكرًا؛ إذا كان فاقدًا للوعي اتصل بالإسعاف.' : 
+                            'Check blood glucose; if hypoglycemic and conscious give sugar; if unconscious call ambulance.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.hypertension) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.hypertension}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'راقب أعراض السكتة الدماغية؛ اتصل بخدمات الطوارئ لفقدان الوعي المفاجئ.' : 
+                            'Monitor for stroke symptoms; call emergency services for sudden LOC.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.heart) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.heart}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'اشتبه في عدم انتظام ضربات القلب؛ تحقق من الاستجابة والتنفس؛ ابدأ الإنعاش القلبي الرئوي إذا لزم الأمر.' : 
+                            'Suspect arrhythmia; check responsiveness and breathing; start CPR if needed.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.epilepsy) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.epilepsy}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'احمي الرأس أثناء النوبة؛ اتصل بخدمات الطوارئ إذا استمرت أكثر من 5 دقائق.' : 
+                            'Protect head during seizure; call emergency services if >5 minutes.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.kidney) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.kidney}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'احتمال اعتلال الدماغ اليوريمي؛ يحتاج إلى عناية طبية عاجلة.' : 
+                            'Possible uremic encephalopathy; urgent medical attention needed.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.thyroid) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.thyroid}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'غيبوبة الوذمة المخاطية حالة طبية طارئة؛ يحتاج إلى نقل عاجل إلى المستشفى.' : 
+                            'Myxedema coma is medical emergency; urgent hospital transfer.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                if (user.chronic.ganser) {
+                    const advice = document.createElement('div');
+                    advice.className = 'advice-item';
+                    advice.innerHTML = `
+                        <h4>${trans.ganser}</h4>
+                        <p>${currentLanguage === 'ar' ? 
+                            'استبعد الأسباب العضوية أولاً؛ قدم رعاية داعمة هادئة ومتابعة نفسية.' : 
+                            'Exclude organic causes first; provide calm supportive care and psychiatric follow-up.'}</p>
+                    `;
+                    adviceContainer.appendChild(advice);
+                }
+                
+                // Show/hide no advice message
+                document.getElementById('no-advice-message').style.display = 
+                    (user.allergies.nuts || user.allergies.banana || user.allergies.fava || 
+                     user.chronic.diabetes || user.chronic.hypertension || user.chronic.heart || 
+                     user.chronic.epilepsy || user.chronic.kidney || user.chronic.thyroid || 
+                     user.chronic.ganser) ? 'none' : 'block';
+            } else {
+                // No user data
+                document.getElementById('no-emergency-message').style.display = 'block';
+                document.getElementById('emergency-content').style.display = 'none';
+            }
+        }
+
+        // Save emergency changes
+        function saveEmergencyChanges() {
+            const userData = localStorage.getItem('medical_user');
+            if (!userData) return;
+            
+            const user = JSON.parse(userData);
+            
+            // Update emergency-specific fields
+            user.emergencyContact = document.getElementById('emergency-contact-edit').value;
+            user.allergies.nuts = document.getElementById('emergency-nuts').checked;
+            user.allergies.banana = document.getElementById('emergency-banana').checked;
+            user.allergies.fava = document.getElementById('emergency-fava').checked;
+            user.chronic.diabetes = document.getElementById('emergency-diabetes').checked;
+            user.chronic.hypertension = document.getElementById('emergency-hypertension').checked;
+            user.chronic.heart = document.getElementById('emergency-heart').checked;
+            user.chronic.epilepsy = document.getElementById('emergency-epilepsy').checked;
+            user.chronic.kidney = document.getElementById('emergency-kidney').checked;
+            user.chronic.thyroid = document.getElementById('emergency-thyroid').checked;
+            user.chronic.ganser = document.getElementById('emergency-ganser').checked;
+            
+            localStorage.setItem('medical_user', JSON.stringify(user));
+            loadEmergencyInfo();
+            
+            alert(translations[currentLanguage].saveChanges + ' ' + translations[currentLanguage].submit);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set Arabic as default language
+            changeLanguage('ar');
+            
+            // Check if there's a hash in the URL (for direct linking)
+            if (window.location.hash) {
+                const sectionId = window.location.hash.substring(1);
+                showSection(sectionId);
+            }
+        });
+    </script>
+</body>
+</html>
